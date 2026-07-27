@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PeoplePulse AI — HR Dataset Profile</title>
+<style>
+  :root {
+    --blue: #0066CC; --blue-lt: #E6F1FB; --green: #1D9E75; --green-lt: #E1F5EE;
+    --amber: #BA7517; --amber-lt: #FAEEDA; --coral: #D85A30; --coral-lt: #FAECE7;
+    --purple: #534AB7; --purple-lt: #EEEDFE; --gray: #73726C; --gray-lt: #F1EFE8;
+    --text: #1a1a18; --text2: #5f5e5a; --border: #d3d1c7; --bg: #fff; --bg2: #f7f6f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg2); color: var(--text); }
+  .page { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .hero { margin-bottom: 1.5rem; }
+  .hero h1 { font-size: 22px; font-weight: 600; color: var(--text); }
+  .hero p { font-size: 14px; color: var(--text2); margin-top: 4px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 1.5rem; }
+  .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+  .kpi-val { font-size: 20px; font-weight: 600; color: var(--text); }
+  .kpi-lbl { font-size: 11px; color: var(--text2); margin-top: 3px; }
+  .kpi-sub { font-size: 10px; color: var(--text2); margin-top: 2px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .tab { font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text2); cursor: pointer; transition: all .15s; }
+  .tab:hover { background: var(--bg2); }
+  .tab.active { background: var(--blue-lt); color: var(--blue); border-color: #b5d4f4; }
+  .panel { display: none; } .panel.active { display: block; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+  .card h3 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .card p { font-size: 12px; color: var(--text2); margin-bottom: 10px; line-height: 1.5; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .bar-label { font-size: 12px; color: var(--text2); width: 155px; flex-shrink: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { flex: 1; background: var(--bg2); border-radius: 4px; height: 22px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; min-width: 28px; transition: width .5s ease; }
+  .bar-val { font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .bar-val-out { font-size: 11px; font-weight: 600; color: var(--text2); margin-left: 6px; }
+  table { width: 100%; font-size: 12px; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text2); padding: 6px 8px; border-bottom: 1px solid var(--border); background: var(--bg2); }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--border); color: var(--text); font-size: 12px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg2); }
+  .badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 600; white-space: nowrap; }
+  .b-high { background: var(--coral-lt); color: #993c1d; }
+  .b-med { background: var(--amber-lt); color: #854f0b; }
+  .b-low { background: var(--green-lt); color: #0f6e56; }
+  .b-blue { background: var(--blue-lt); color: #185fa5; }
+  .divider { height: 1px; background: var(--border); margin: 1rem 0; }
+  .rule-card { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .rule-card h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .rule-card p { font-size: 12px; color: var(--text2); line-height: 1.65; }
+  code { font-family: 'SF Mono', 'Consolas', monospace; font-size: 11px; background: var(--bg2); padding: 1px 5px; border-radius: 3px; color: var(--blue); }
+  .perf-bar { display: flex; height: 32px; border-radius: 8px; overflow: hidden; margin: 10px 0 12px; }
+  .perf-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #fff; }
+  .dot-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .dot-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text2); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stack-bar { height: 14px; border-radius: 4px; display: flex; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <h1>PeoplePulse AI — HR Dataset Profile</h1>
+    <p>Phase 3 · 10,000 Employee Records · 24 Columns · Causal Business Distributions · Fortune 500 Benchmark Calibrated</p>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-val">10,000</div><div class="kpi-lbl">Total Employees</div><div class="kpi-sub">11 Departments</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:#D85A30">23.8%</div><div class="kpi-lbl">Attrition Rate</div><div class="kpi-sub">2,380 exits</div></div>
+    <div class="kpi"><div class="kpi-val">$170K</div><div class="kpi-lbl">Avg Salary</div><div class="kpi-sub">Median $159K</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:#1D9E75">67.3</div><div class="kpi-lbl">Avg Engagement</div><div class="kpi-sub">Scale 0–100</div></div>
+    <div class="kpi"><div class="kpi-val">2.7 yrs</div><div class="kpi-lbl">Median Tenure</div><div class="kpi-sub">Right-skewed dist.</div></div>
+    <div class="kpi"><div class="kpi-val">90.2%</div><div class="kpi-lbl">Avg Attendance</div><div class="kpi-sub">Engagement-correlated</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('attrition')">Attrition analysis</button>
+    <button class="tab" onclick="showTab('workforce')">Workforce composition</button>
+    <button class="tab" onclick="showTab('compensation')">Compensation</button>
+    <button class="tab" onclick="showTab('performance')">Performance</button>
+    <button class="tab" onclick="showTab('design')">Dataset design rules</button>
+    <button class="tab" onclick="showTab('dictionary')">Data dictionary</button>
+  </div>
+
+  <!-- ATTRITION -->
+  <div class="panel active" id="tab-attrition">
+    <div class="two-col">
+      <div class="card">
+        <h3>Attrition Rate by Department</h3>
+        <p>Causally modeled — Customer Success and Sales driven by low engagement + compensation gap</p>
+        <div id="dept-att-chart"></div>
+      </div>
+      <div class="card">
+        <h3>Attrition by Tenure Band</h3>
+        <p>Honeymoon effect: highest exits in first 2 years; rises again past 8yr mark (career pivot)</p>
+        <div id="tenure-att-chart"></div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Exit Reason Distribution</h3>
+        <p>n = 2,380 attrited employees · reasons causally assigned from dominant risk factor</p>
+        <div id="exit-chart"></div>
+      </div>
+      <div class="card">
+        <h3>Attrition Causal Model — Risk Factors</h3>
+        <p>Each factor adds independently to P(exit). Final probability clipped 0.02–0.85.</p>
+        <table>
+          <thead><tr><th>Driver</th><th>Mechanism</th><th>Max Lift</th></tr></thead>
+          <tbody>
+            <tr><td>Engagement &lt; 60</td><td>+0.006 per 10pt drop</td><td><span class="badge b-high">+6%</span></td></tr>
+            <tr><td>Missed promotion</td><td>+3% per missed cycle</td><td><span class="badge b-high">+9%</span></td></tr>
+            <tr><td>Pay &lt; 85% midpoint</td><td>Compa-ratio deficit × 15%</td><td><span class="badge b-med">+8%</span></td></tr>
+            <tr><td>Tenure &lt; 1yr</td><td>New-hire honeymoon exit</td><td><span class="badge b-med">+12%</span></td></tr>
+            <tr><td>Perf = 5 (HIPO)</td><td>External poaching signal</td><td><span class="badge b-med">+4%</span></td></tr>
+            <tr><td>Perf = 1 (PIP)</td><td>Managed exit pathway</td><td><span class="badge b-high">+12%</span></td></tr>
+            <tr><td>Attendance &lt; 85%</td><td>Chronic absence signal</td><td><span class="badge b-low">+3%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKFORCE -->
+  <div class="panel" id="tab-workforce">
+    <div class="two-col">
+      <div class="card">
+        <h3>Department Headcount</h3>
+        <p>Engineering largest at 2,213 (22%); Legal smallest at 288 (3%)</p>
+        <div id="dept-hc-chart"></div>
+      </div>
+      <div class="card">
+        <h3>Recruitment Source — Quality Profile</h3>
+        <p>Internal Transfer and Glassdoor show lowest attrition; Employee Referral highest volume but moderate retention</p>
+        <table>
+          <thead><tr><th>Source</th><th>n</th><th>Eng</th><th>Att%</th></tr></thead>
+          <tbody id="src-table"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Gender Distribution</h3>
+        <div class="dot-row" style="margin-top:8px">
+          <div class="dot-item"><div class="dot" style="background:#0066CC"></div>Male 54.9%</div>
+          <div class="dot-item"><div class="dot" style="background:#1D9E75"></div>Female 42.5%</div>
+          <div class="dot-item"><div class="dot" style="background:#534AB7"></div>Non-binary 2.6%</div>
+        </div>
+        <div class="stack-bar" style="margin-bottom:14px">
+          <div style="background:#0066CC;width:54.9%"></div>
+          <div style="background:#1D9E75;width:42.5%"></div>
+          <div style="background:#534AB7;width:2.6%"></div>
+        </div>
+        <div class="divider"></div>
+        <h3 style="margin-top:12px">Work Mode Split</h3>
+        <div class="dot-row" style="margin-top:8px">
+          <div class="dot-item"><div class="dot" style="background:#0F6E56"></div>On-site 28%</div>
+          <div class="dot-item"><div class="dot" style="background:#BA7517"></div>Hybrid 45%</div>
+          <div class="dot-item"><div class="dot" style="background:#0066CC"></div>Remote 27%</div>
+        </div>
+        <div class="stack-bar">
+          <div style="background:#0F6E56;width:28%"></div>
+          <div style="background:#BA7517;width:45%"></div>
+          <div style="background:#0066CC;width:27%"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Location Headcount (Top 6)</h3>
+        <div id="loc-chart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPENSATION -->
+  <div class="panel" id="tab-compensation">
+    <div class="two-col">
+      <div class="card">
+        <h3>Median Salary by Department</h3>
+        <p>USD · location-adjusted · Data & Analytics leads at $209.5K</p>
+        <div id="sal-dept-chart"></div>
+      </div>
+      <div class="card">
+        <h3>Pay Gap Analysis</h3>
+        <p>Avg salary: Male $171.5K · Female $167.6K · Non-binary $174.4K<br>Simulated ~2.3% unexplained gap at L3–L5 (industry benchmark: 1–4%)</p>
+        <div style="margin-top:12px">
+          <div class="bar-row"><span class="bar-label">Male</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#0066CC"><span class="bar-val">$171,531</span></div></div></div>
+          <div class="bar-row"><span class="bar-label">Female</span><div class="bar-track"><div class="bar-fill" style="width:97.7%;background:#1D9E75"><span class="bar-val">$167,640</span></div></div></div>
+          <div class="bar-row"><span class="bar-label">Non-binary</span><div class="bar-track"><div class="bar-fill" style="width:101.7%;background:#534AB7"><span class="bar-val">$174,360</span></div></div></div>
+        </div>
+        <div class="divider"></div>
+        <h3>Level × Salary Band</h3>
+        <table style="margin-top:8px">
+          <thead><tr><th>Level</th><th>Band</th><th>Representative Role</th></tr></thead>
+          <tbody>
+            <tr><td>L1–L2</td><td>$55K–$85K</td><td>Coordinator, SDR</td></tr>
+            <tr><td>L3</td><td>$85K–$110K</td><td>Analyst, Engineer I</td></tr>
+            <tr><td>L4</td><td>$110K–$140K</td><td>Senior Engineer, PM</td></tr>
+            <tr><td>L5</td><td>$140K–$175K</td><td>Staff Engineer, Sr Mgr</td></tr>
+            <tr><td>L6</td><td>$175K–$230K</td><td>Director</td></tr>
+            <tr><td>L7</td><td>$230K–$320K</td><td>VP</td></tr>
+            <tr><td>L8</td><td>$320K–$500K</td><td>C-Suite</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERFORMANCE -->
+  <div class="panel" id="tab-performance">
+    <div class="card" style="margin-bottom:14px">
+      <h3>Performance Rating Distribution (Post-Calibration Forced Curve)</h3>
+      <p style="margin-bottom:8px">Mirrors real enterprise distribution: 5% Distinguished · 26% Exceeds · 53% Meets · 12% Below · 3% Unacceptable</p>
+      <div class="perf-bar">
+        <div class="perf-seg" style="background:#1D9E75;width:5.1%">5%</div>
+        <div class="perf-seg" style="background:#5BA85E;width:26.4%">26%</div>
+        <div class="perf-seg" style="background:#BA7517;width:53.4%">53%</div>
+        <div class="perf-seg" style="background:#C44B20;width:12.2%">12%</div>
+        <div class="perf-seg" style="background:#993C1D;width:3%">3%</div>
+      </div>
+      <div class="dot-row">
+        <div class="dot-item"><div class="dot" style="background:#1D9E75"></div>Distinguished (5) — 507</div>
+        <div class="dot-item"><div class="dot" style="background:#5BA85E"></div>Exceeds (4) — 2,640</div>
+        <div class="dot-item"><div class="dot" style="background:#BA7517"></div>Meets (3) — 5,338</div>
+        <div class="dot-item"><div class="dot" style="background:#C44B20"></div>Below (2) — 1,215</div>
+        <div class="dot-item"><div class="dot" style="background:#993C1D"></div>Unacceptable (1) — 300</div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Engagement × Satisfaction × Attendance by Rating</h3>
+        <p>Causal correlations deliberately embedded — discoverable by ML models</p>
+        <table style="margin-top:8px">
+          <thead><tr><th>Rating</th><th>Avg Eng.</th><th>Avg Sat.</th><th>Avg Att.</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge b-low">Distinguished</span></td><td>82.1</td><td>71.8</td><td>93.4%</td></tr>
+            <tr><td><span class="badge b-low">Exceeds</span></td><td>74.2</td><td>65.3</td><td>91.8%</td></tr>
+            <tr><td><span class="badge b-med">Meets</span></td><td>63.0</td><td>54.6</td><td>89.7%</td></tr>
+            <tr><td><span class="badge b-med">Below</span></td><td>47.8</td><td>40.1</td><td>86.2%</td></tr>
+            <tr><td><span class="badge b-high">Unacceptable</span></td><td>34.6</td><td>28.7</td><td>81.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Training Hours by Job Level</h3>
+        <p>Senior IC roles (L4–L5) invest most in learning; C-suite lowest (time-constrained)</p>
+        <div id="training-chart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN -->
+  <div class="panel" id="tab-design">
+    <div class="rule-card" style="border-left-color:#0066CC">
+      <h4>Core Principle: Causal, Not Random</h4>
+      <p>Every column is causally related to others. Salary = <code>level × dept_multiplier × location_cost × tenure_band</code>. Attrition = logistic sum of 8 independent risk factors. Engagement = f(performance, tenure honeymoon, dept culture). Correlations in the dataset are real and discoverable by ML models trained on it.</p>
+    </div>
+    <div class="rule-card" style="border-left-color:#1D9E75">
+      <h4>Salary Generation</h4>
+      <p>Base = <code>band_min + (band_range × tenure_position + noise)</code> × <code>dept_multiplier</code> × <code>location_cost_multiplier</code>. Tenure position maxes at 8 years (realistic band penetration cap). Gender gap of 0–4% at L3–L5 simulates systemic but unintentional disparity. Rounded to nearest $1,000 (HRIS realism).</p>
+    </div>
+    <div class="rule-card" style="border-left-color:#BA7517">
+      <h4>Attrition Logistic Additive Model</h4>
+      <p><code>P(exit) = dept_base + eng_risk + promo_gap_risk + pay_deficit_risk + tenure_risk + perf_risk + att_risk</code>. Exit reasons are then assigned based on the dominant risk factor — so <code>Exit_Reason</code> and predictor columns are causally correlated as they would be in real HRIS data, not randomly shuffled.</p>
+    </div>
+    <div class="rule-card" style="border-left-color:#534AB7">
+      <h4>Engagement Honeymoon Curve</h4>
+      <p>Year 0–1: <code>+8pts</code> (new hire excitement). Year 1–3: slight dip (reality sets in). Year 3–7: stable to rising. 7yr+: higher engagement (cultural fit confirmed). Creates real-world pattern: 1–2yr employees leave despite moderate engagement — arrived optimistic, exit before becoming embedded.</p>
+    </div>
+    <div class="rule-card" style="border-left-color:#0F6E56">
+      <h4>Org Hierarchy Realism</h4>
+      <p>Manager assignment uses pool-based algorithm: ICs assigned L4–L5 managers in same department. L5s report to L6 Directors. L6s report to L7 VPs. Span of control naturally emerges (5–12 reports) — not enforced. All Manager_IDs reference valid Employee_IDs — hierarchy is fully walkable for org tree analysis.</p>
+    </div>
+    <div class="rule-card" style="border-left-color:#993C1D">
+      <h4>Org Pyramid Distribution</h4>
+      <p>Within each department, role weights decrease with seniority: <code>weights[i] = max(1, n_roles - i)</code>. Produces realistic pyramid: many ICs, few directors, very few VPs. Engineering: ~20 Engineers per Director — consistent with real Fortune 500 org structure. L8 (C-Suite) is extremely rare across the 10,000-employee population.</p>
+    </div>
+  </div>
+
+  <!-- DICTIONARY -->
+  <div class="panel" id="tab-dictionary">
+    <table>
+      <thead><tr><th style="width:18%">Column</th><th style="width:10%">Type</th><th style="width:72%">Definition & Generation Rule</th></tr></thead>
+      <tbody>
+        <tr><td><code>Employee_ID</code></td><td>String</td><td>Sequential EMP10001–EMP20000. Unique natural key. Prefix "EMP" + 5-digit zero-padded integer. Stable across SCD2 dimension versions.</td></tr>
+        <tr><td><code>Employee_Name</code></td><td>String</td><td>Faker library first+last name, gender-matched (male/female first names). Realistic North American name distribution with diversity.</td></tr>
+        <tr><td><code>Age</code></td><td>Integer</td><td>Trimodal: 38% early-career N(26,3) clipped 22–32; 50% mid-career N(40,8) clipped 30–62; 12% senior N(56,4). Hard constraint: age ≥ 18 + Years_At_Company.</td></tr>
+        <tr><td><code>Gender</code></td><td>Categorical</td><td>Male 54.9%, Female 42.5%, Non-binary 2.6%. Tech-weighted enterprise blend. Drives gender-correlated pay gap simulation at L3–L5 levels.</td></tr>
+        <tr><td><code>Department</code></td><td>Categorical</td><td>11 departments, weighted by headcount share. Engineering 22%, Sales 18%, Operations 12%. Determines role pool, pay multiplier, and base attrition rate.</td></tr>
+        <tr><td><code>Job_Role</code></td><td>Categorical</td><td>Sampled from department-specific role list with pyramid weighting (junior roles more probable). 68 unique roles across 11 departments.</td></tr>
+        <tr><td><code>Job_Level</code></td><td>Categorical</td><td>L1–L8 mapped directly from Job_Role. Core driver of salary band, bonus %, training hours, promotion probability, and attrition patterns.</td></tr>
+        <tr><td><code>Manager_ID</code></td><td>String FK</td><td>References a valid Employee_ID within the dataset. Pool-based assignment: ICs → L4/L5 same-dept; L5 → L6; L6 → L7. Creates fully navigable manager hierarchy.</td></tr>
+        <tr><td><code>Location</code></td><td>Categorical</td><td>11 US/UK/Canada locations weighted by office size. Each location carries a cost-of-living multiplier (SF 1.30×, NYC 1.28×, Remote 0.95×) applied to salary.</td></tr>
+        <tr><td><code>Work_Mode</code></td><td>Categorical</td><td>On-site/Hybrid/Remote. Correlated with Location (Remote-US employees 88% Remote). Remote workers have slight negative effect on recorded attendance score.</td></tr>
+        <tr><td><code>Years_At_Company</code></td><td>Float</td><td>Exponential distribution (scale=3.8) → median 2.7yr, right-skewed tail to 35yr. Age-constrained: Years_At_Company ≤ Age − 18. Drives tenure_band, promotion count, and attrition risk.</td></tr>
+        <tr><td><code>Salary</code></td><td>Integer</td><td>Band-based: min + (range × tenure_position + noise) × dept_multiplier × location_multiplier. Gender gap 0–4% applied at L3–L5 for Female employees. Final value rounded to $1,000.</td></tr>
+        <tr><td><code>Bonus</code></td><td>Integer</td><td>Triangular distribution by role/dept. Sales: tri(5%,20%,60% of base). L6+: tri(10%,25%,45%). Others: tri(3%,8%,20%). Rounded to $500.</td></tr>
+        <tr><td><code>Performance_Rating</code></td><td>Integer 1–5</td><td>Post-calibration forced distribution: 5%/26%/53%/12%/3%. Slight tenure boost (5yr+ more likely to score 4). Primary driver of engagement, satisfaction, attrition risk, and training hours.</td></tr>
+        <tr><td><code>Performance_Label</code></td><td>Categorical</td><td>Human-readable label: Unacceptable / Below Expectations / Meets Expectations / Exceeds Expectations / Distinguished. Redundant with Performance_Rating for display use.</td></tr>
+        <tr><td><code>Attendance_Pct</code></td><td>Float 60–100</td><td>Base = 88 + (engagement−50) × 0.15 + noise(σ=3). Remote workers −1.5pt. High correlation with Engagement_Score (r ≈ 0.62). Leading indicator for attrition.</td></tr>
+        <tr><td><code>Training_Hours</code></td><td>Float 4–120</td><td>Base by level (L3=28, L5=42) + performance adj (Distinguished +18hrs) + dept culture adj (Sales +20, Engineering +12, Data +15). Noise σ=6. Clipped 4–120 annual hours.</td></tr>
+        <tr><td><code>Engagement_Score</code></td><td>Float 0–100</td><td>Function of: performance base score + tenure honeymoon curve + dept culture offset + normal noise (σ=8). Feeds into Satisfaction_Score and is a top attrition predictor.</td></tr>
+        <tr><td><code>Satisfaction_Score</code></td><td>Float 0–100</td><td>70% of Engagement_Score + pay satisfaction adjustment (salary vs level midpoint ±15pts) + noise (σ=8). Distinct but correlated construct (r ≈ 0.74 with Engagement).</td></tr>
+        <tr><td><code>Promotions</code></td><td>Integer</td><td>Poisson(λ) where λ = (tenure/2.8) × perf_mult × level_mult. Constrained: Promotions ≤ tenure/1.2. Low performers accumulate significantly fewer promotions. Gap from expected drives attrition risk.</td></tr>
+        <tr><td><code>Leave_Count</code></td><td>Integer 0–30</td><td>Annual leave days taken. N(12,4) + disengagement adjustment (low engagement → more unplanned sick leave) + dept offset. Customer Success and Sales show highest leave utilization.</td></tr>
+        <tr><td><code>Recruitment_Source</code></td><td>Categorical</td><td>8 sources weighted by SHRM 2023 benchmarks. Engineering/Data over-indexed on LinkedIn/Referral. Entry roles over-indexed on Campus/Indeed. Senior roles (L6+) over-indexed on Agency/Internal Transfer.</td></tr>
+        <tr><td><code>Attrition</code></td><td>Binary Yes/No</td><td>Causal logistic additive model: 8 risk factors summed, clipped 0.02–0.85. Overall rate 23.8% (high-growth tech company benchmark: 18–28%). Primary target variable for ML models.</td></tr>
+        <tr><td><code>Exit_Reason</code></td><td>Categorical / N/A</td><td>Assigned based on dominant attrition driver (pay deficit → "Higher Compensation", low engagement → "Manager Issues", missed promotions → "Career Growth"). "N/A" for active employees. Causally consistent with predictor columns.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const stats = {"dept_att":[{"Department":"Customer Success","headcount":689,"attrition_rate":34.3},{"Department":"Sales","headcount":1750,"attrition_rate":27.8},{"Department":"Operations","headcount":1176,"attrition_rate":26.5},{"Department":"Marketing","headcount":806,"attrition_rate":25.8},{"Department":"Engineering","headcount":2213,"attrition_rate":22.5},{"Department":"Data & Analytics","headcount":518,"attrition_rate":20.1},{"Department":"Human Resources","headcount":521,"attrition_rate":20.0},{"Department":"IT Infrastructure","headcount":494,"attrition_rate":20.0},{"Department":"Product","headcount":822,"attrition_rate":20.0},{"Department":"Finance","headcount":723,"attrition_rate":17.3},{"Department":"Legal & Compliance","headcount":288,"attrition_rate":15.3}],"tenure_att":[{"tenure_band":"<1yr","count":2351,"att_rate":29.8},{"tenure_band":"1-2yr","count":1756,"att_rate":27.2},{"tenure_band":"2-3yr","count":1353,"att_rate":19.7},{"tenure_band":"3-5yr","count":2109,"att_rate":19.5},{"tenure_band":"5-8yr","count":1529,"att_rate":19.9},{"tenure_band":"8-12yr","count":656,"att_rate":23.8},{"tenure_band":"12yr+","count":246,"att_rate":25.6}],"exit_reasons":[{"reason":"Better Opportunity","count":418},{"reason":"Higher Compensation","count":358},{"reason":"Career Growth","count":300},{"reason":"Work-Life Balance","count":290},{"reason":"Personal Reasons","count":277},{"reason":"Role Mismatch","count":259},{"reason":"Manager Issues","count":208},{"reason":"Company Culture","count":140}],"sal_dept":[{"Department":"Customer Success","Salary":106000},{"Department":"Operations","Salary":114500},{"Department":"Human Resources","Salary":116000},{"Department":"IT Infrastructure","Salary":125000},{"Department":"Sales","Salary":140000},{"Department":"Marketing","Salary":143000},{"Department":"Legal & Compliance","Salary":152000},{"Department":"Finance","Salary":172000},{"Department":"Product","Salary":200000},{"Department":"Engineering","Salary":206000},{"Department":"Data & Analytics","Salary":209500}],"src_eng":[{"Recruitment_Source":"Internal Transfer","avg_eng":68.0,"att_rate":21.7,"count":530},{"Recruitment_Source":"Glassdoor","avg_eng":67.6,"att_rate":20.8,"count":607},{"Recruitment_Source":"Recruiter/Agency","avg_eng":68.0,"att_rate":24.4,"count":924},{"Recruitment_Source":"LinkedIn","avg_eng":67.4,"att_rate":24.7,"count":2764},{"Recruitment_Source":"Company Website","avg_eng":66.6,"att_rate":21.5,"count":1161},{"Recruitment_Source":"Employee Referral","avg_eng":67.2,"att_rate":25.0,"count":2185},{"Recruitment_Source":"Indeed","avg_eng":67.1,"att_rate":23.8,"count":999},{"Recruitment_Source":"University Campus","avg_eng":67.0,"att_rate":23.5,"count":830}]};
+
+function showTab(id){
+  document.querySelectorAll('.tab').forEach((t,i)=>{t.classList.toggle('active',['attrition','workforce','compensation','performance','design','dictionary'][i]===id)});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+function barChart(cid, data, vKey, lKey, colorFn, maxOv, unit='%'){
+  const el=document.getElementById(cid); if(!el)return;
+  const maxV=maxOv||Math.max(...data.map(d=>d[vKey]));
+  el.innerHTML=data.map(d=>{
+    const pct=(d[vKey]/maxV*100);
+    const col=typeof colorFn==='function'?colorFn(d[vKey]):colorFn;
+    const dv=unit==='$'?`$${(d[vKey]/1000).toFixed(0)}K`:unit===''?d[vKey].toLocaleString():`${d[vKey]}${unit}`;
+    const inside=pct>28;
+    return `<div class="bar-row">
+      <span class="bar-label" title="${d[lKey]}">${d[lKey]}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col}">${inside?`<span class="bar-val">${dv}</span>`:''}</div></div>
+      ${!inside?`<span class="bar-val-out">${dv}</span>`:''}
+    </div>`;
+  }).join('');
+}
+
+const attColor=v=>v>=28?'#993C1D':v>=22?'#C44B20':v>=18?'#BA7517':'#1D9E75';
+
+barChart('dept-att-chart',stats.dept_att,'attrition_rate','Department',attColor,40);
+barChart('tenure-att-chart',stats.tenure_att,'att_rate','tenure_band',v=>v>=28?'#993C1D':v>=22?'#C44B20':'#0066CC',35);
+barChart('exit-chart',stats.exit_reasons,'count','reason','#534AB7',null,'');
+const hc=[...stats.dept_att].sort((a,b)=>b.headcount-a.headcount);
+barChart('dept-hc-chart',hc,'headcount','Department','#0066CC',null,'');
+barChart('sal-dept-chart',stats.sal_dept,'Salary','Department',v=>v>180000?'#0F6E56':v>140000?'#0066CC':'#BA7517',null,'$');
+
+const srcTbl=document.getElementById('src-table');
+if(srcTbl) srcTbl.innerHTML=stats.src_eng.map(s=>`
+  <tr><td>${s.Recruitment_Source}</td><td>${s.count.toLocaleString()}</td><td>${s.avg_eng.toFixed(1)}</td>
+  <td><span class="badge ${s.att_rate>=25?'b-high':s.att_rate>=22?'b-med':'b-low'}">${s.att_rate}%</span></td></tr>`).join('');
+
+const locData=[{l:"New York, NY",n:1601},{l:"San Francisco, CA",n:1401},{l:"Austin, TX",n:1200},{l:"Remote - US",n:1200},{l:"Seattle, WA",n:1000},{l:"Chicago, IL",n:900}];
+barChart('loc-chart',locData.map(d=>({loc:d.l,count:d.n})),'count','loc','#0066CC',null,'');
+
+const trData=[{l:"L1",h:18},{l:"L2",h:24},{l:"L3",h:40},{l:"L4",h:47},{l:"L5",h:55},{l:"L6",h:48},{l:"L7",h:35},{l:"L8",h:22}];
+barChart('training-chart',trData.map(d=>({level:d.l,hours:d.h})),'hours','level','#534AB7',null,' hrs');
+</script>
+</body>
+</html>

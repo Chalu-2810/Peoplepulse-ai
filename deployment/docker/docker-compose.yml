@@ -1,0 +1,75 @@
+# ============================================================
+# PeoplePulse AI — Docker Compose Stack
+# Brings up: Streamlit app + PostgreSQL database + pgAdmin (optional)
+#
+# Usage:
+#   cd deployment/docker
+#   docker compose up -d --build
+#   open http://localhost:8501  (Streamlit app)
+#   open http://localhost:5050  (pgAdmin, optional DB UI)
+# ============================================================
+
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: peoplepulse_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-peoplepulse}
+      POSTGRES_USER: ${DB_USER:-peoplepulse_app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme_use_a_strong_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - peoplepulse_pgdata:/var/lib/postgresql/data
+      - ../../sql/postgresql_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-peoplepulse_app}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  streamlit_app:
+    build:
+      context: ../../
+      dockerfile: deployment/docker/Dockerfile
+    container_name: peoplepulse_app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_ENGINE: postgresql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-peoplepulse}
+      DB_USER: ${DB_USER:-peoplepulse_app}
+      DB_PASSWORD: ${DB_PASSWORD:-changeme_use_a_strong_password}
+      DEMO_MODE: "true"
+      APP_ENV: production
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../../data:/app/data:ro
+      - ../../ml_models:/app/ml_models:ro
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: peoplepulse_pgadmin
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@peoplepulse.ai
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    profiles:
+      - tools   # only starts with: docker compose --profile tools up
+
+volumes:
+  peoplepulse_pgdata:
+    driver: local
