@@ -1,176 +1,382 @@
-# 👥 PeoplePulse AI
-### Enterprise Workforce Intelligence Platform — Production-Ready Package
+# 🚀 PeoplePulse AI
 
-A complete, runnable HR analytics platform: causally-modeled dataset → SQL
-data warehouse → ML attrition prediction → Power BI architecture → deployed
-Streamlit SaaS application. Clone, install, and run end-to-end.
+### 🧠 Enterprise Workforce Intelligence & Predictive People Analytics
 
- DEMO: https://peoplepulse-byqimhk6pfbh7ymrygd5bh.streamlit.app/
----
+PeoplePulse AI is an end-to-end HR analytics project that combines workforce data engineering, SQL analytics, predictive attrition modeling, business intelligence architecture, and an interactive Streamlit application.
 
-## Quick Start (5 Minutes)
+The project demonstrates how employee data can be transformed into workforce metrics, explainable attrition risk scores, and interactive analytical workflows.
 
-```bash
-git clone https://github.com/yourname/peoplepulse-ai.git
-cd PeoplePulseAI
-python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-cd streamlit_app && streamlit run Home.py
-```
-Open `http://localhost:8501` and log in with `ceo@peoplepulse.ai` / `admin123`.
-
-For full setup including database and ML model training, see
-**`docs/07_local_installation_guide.md`**.
+> ⚠️ **Note:** This is a portfolio project built with synthetic employee data. Predictive results are illustrative and are not validated on real-world employee outcomes.
 
 ---
 
-## Folder Structure
+## 📑 Table of Contents
 
+- [📌 Project Overview](#-project-overview)
+- [✨ Key Features](#-key-features)
+- [🏗️ Architecture](#️-architecture)
+- [🛠️ Technology Stack](#️-technology-stack)
+- [📊 Reported Results](#-reported-results)
+- [📂 Repository Structure](#-repository-structure)
+- [⚙️ Getting Started](#️-getting-started)
+- [🤖 Machine Learning Workflow](#-machine-learning-workflow)
+- [🧪 Testing](#-testing)
+- [⚠️ Limitations & Responsible Use](#️-limitations--responsible-use)
+- [🔮 Future Improvements](#-future-improvements)
+- [📜 License](#-license)
+- [👨‍💻 Author](#-author)
+
+---
+
+## 📌 Project Overview
+
+PeoplePulse AI explores how an integrated analytics platform can help HR teams investigate workforce composition, attrition, compensation, recruitment, performance, and diversity.
+
+Rather than building an isolated dashboard or notebook, the project connects data generation, analytical modeling, machine learning, visualization architecture, and application development in one repository.
+
+### 🎯 Project Objectives
+
+- 📊 Analyze workforce composition and employee trends.
+- 🔍 Identify attrition patterns and retention-related insights.
+- 🤖 Develop predictive employee attrition models.
+- 🧠 Explain model predictions using feature importance and SHAP.
+- 📈 Establish workforce KPIs and a business intelligence reporting framework.
+- 💻 Deliver insights through an interactive Streamlit application.
+- 🧪 Validate data, metrics, and model behavior through automated tests.
+
+---
+
+## ✨ Key Features
+
+### 👥 Workforce Analytics
+
+- 📊 Executive workforce overview and departmental analysis.
+- 📉 Attrition intelligence and retention-related metrics.
+- 💰 Compensation and salary analytics.
+- 🎯 Recruitment and hiring analytics.
+- 🏆 Performance and training analytics.
+- 🌍 Workforce diversity analytics.
+- 🔎 Employee search and administrative workflows.
+
+### 🤖 Predictive Analytics
+
+- 📌 Employee attrition classification and risk scoring.
+- ⚖️ Comparison of classification approaches.
+- 🚦 Risk segmentation based on predicted probabilities.
+- 🔬 Feature importance analysis.
+- 🧠 SHAP-based model explanations.
+- 💾 Saved model and preprocessing artifacts for inference.
+
+### 🗄️ Data Engineering & SQL
+
+- 🧾 Synthetic workforce dataset containing 10,000 employee records and 24 attributes.
+- 🐘 PostgreSQL and MySQL schemas, plus SQL Server resources.
+- 🏗️ Dimensional modeling and analytical SQL libraries.
+- 🔄 Data loading and transformation resources.
+- ✅ Data validation queries and automated data-quality tests.
+
+### 📈 Business Intelligence
+
+- 🎯 Workforce KPI framework.
+- 📊 Power BI architecture and reporting specifications.
+- 🧮 DAX measure library.
+- 📋 Executive and operational reporting concepts.
+- 🧪 Dashboard validation resources.
+
+### 💻 Application & Deployment
+
+- 🖥️ Multi-page Streamlit application.
+- 🔐 Authentication and role-based access control.
+- 📤 Reporting and data export utilities.
+- 🛠️ Reusable application components.
+- 🐳 Docker and Docker Compose configuration.
+- 📚 Setup and deployment documentation.
+
+---
+
+## 🏗️ Architecture
+
+PeoplePulse AI connects data preparation, analytical modeling, predictive analytics, and application development into a unified workflow.
+
+```text
+                 🧾 Synthetic HR Dataset
+                          |
+                          v
+               🔍 Data Profiling & Validation
+                          |
+                          v
+             🗄️ SQL Schemas & Data Modeling
+                          |
+                 +--------+--------+
+                 |                 |
+                 v                 v
+           📊 Workforce KPIs    🤖 ML Training
+           & DAX Resources     & Evaluation
+                 |                 |
+                 |                 v
+                 |          🚦 Employee Risk Scores
+                 |          🧠 SHAP Explanations
+                 |                 |
+                 +--------+--------+
+                          |
+                          v
+                💻 Streamlit Application
+                          |
+                          v
+             📈 Workforce Insights & Reporting
 ```
+
+### 🔄 End-to-End Workflow
+
+1. 🧾 Generate and prepare synthetic employee data.
+2. 🔍 Profile data and validate data quality.
+3. 🗄️ Structure data using SQL schemas and analytical models.
+4. 📊 Define workforce KPIs and reporting metrics.
+5. 🤖 Train and evaluate attrition classification models.
+6. 🚦 Generate employee risk scores and risk segments.
+7. 🧠 Interpret model behavior using SHAP.
+8. 💻 Present workforce analytics through Streamlit.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| 🐍 Programming | Python |
+| 📊 Data Analysis | Pandas, NumPy |
+| 🗄️ Databases | SQL, PostgreSQL, MySQL, SQL Server resources |
+| 🤖 Machine Learning | scikit-learn, XGBoost |
+| 🧠 Explainability | SHAP |
+| 📈 Business Intelligence | Power BI, DAX |
+| 💻 Application | Streamlit |
+| 🧪 Testing | pytest |
+| 🐳 Deployment | Docker, Docker Compose |
+| 📓 Exploration | Jupyter Notebook |
+
+---
+
+## 📊 Reported Results
+
+The project documentation reports the following results:
+
+| Metric | Reported Value |
+|---|---:|
+| 👥 Synthetic employee records | 10,000 |
+| 🧾 Dataset attributes | 24 |
+| 📉 Baseline attrition rate | 23.8% |
+| 🎯 Precision lift at the top-risk decile | 1.62× |
+| 🚦 Attrition-rate difference between lowest- and highest-risk tiers | 3.4× |
+| 📊 Documented workforce KPIs | 52 |
+| 🧪 Automated tests reported in the README | 77 |
+
+> 📌 **Important:** These are project-reported results, not independently verified benchmarks. Reproduce the model evaluation and test suite before treating the figures as verified. Because the dataset is synthetic, these results do not establish predictive performance on real employee populations.
+
+---
+
+## 📂 Repository Structure
+
+```text
 PeoplePulseAI/
 │
-├── data/                              # Dataset + generator
-│   ├── PeoplePulse_HR_Dataset.csv     # 10,000 employees x 24 columns
-│   ├── generate_hr_dataset.py         # Causal dataset generator
-│   └── dataset_profile.html           # Interactive data profiling report
+├── 📁 data/
+│   ├── PeoplePulse_HR_Dataset.csv
+│   ├── generate_hr_dataset.py
+│   └── dataset_profile.html
 │
-├── sql/                               # Database schemas (3 engines) + queries
-│   ├── postgresql_schema.sql          # PRIMARY schema (recommended)
-│   ├── mysql_schema.sql               # MySQL 8.0+ variant
-│   ├── mssql_schema.sql               # SQL Server pointer -> 03_sql_library.sql
-│   ├── 01_ddl_and_rls.sql             # Original DDL + row-level security design
-│   ├── 02_dbt_models.sql              # dbt staging/mart model stubs
-│   ├── 03_sql_library.sql             # Full T-SQL library: tables, views, procs, 13 analytical queries
-│   └── validation/
-│       └── run_validation.sql         # 8 validation query sets
+├── 📁 sql/
+│   ├── postgresql_schema.sql
+│   ├── mysql_schema.sql
+│   ├── 01_ddl_and_rls.sql
+│   ├── 02_dbt_models.sql
+│   ├── 03_sql_library.sql
+│   └── 📁 validation/
 │
-├── powerbi/
-│   └── dax_measures_phase4.dax        # Original 80+ DAX measure library
-│
-├── notebooks/
-│   └── 01_exploratory_analysis.ipynb  # Quick-start EDA notebook (tested, executes clean)
-│
-├── streamlit_app/                     # Self-contained 12-page SaaS application
-│   ├── Home.py                        # Login entry point
-│   ├── .streamlit/config.toml         # Branded theme config
-│   ├── data/                          # Bundled data copy (self-contained deploy)
-│   ├── utils/
-│   │   ├── helpers.py                 # Auth, RBAC, data loading, export functions
-│   │   └── nav.py                     # Sidebar navigation + dark mode
-│   ├── pages/                         # 11 authenticated pages
-│   ├── requirements.txt
-│   └── DEPLOYMENT.md                  # App-specific deployment notes
-│
-├── docs/                              # All documentation, numbered in read order
-│   ├── 01_product_architecture.md
-│   ├── 02_data_model.md
-│   ├── 03_dataset_design.md
-│   ├── 04_kpi_framework.md
-│   ├── 05_powerbi_architecture.md
-│   ├── 06_advanced_dax.md
-│   ├── 07_local_installation_guide.md
-│   ├── 08_database_deployment_guide.md
-│   ├── 09_ml_execution_guide.md
-│   ├── 10_powerbi_deployment_guide.md
-│   ├── 11_streamlit_deployment_guide.md
-│   ├── 12_career_assets.md
-│   └── 13_testing_and_validation.md
-│
-├── ml_models/                         # ML pipeline + persisted artifacts
-│   ├── train_attrition_model.py       # Full pipeline: 4 models, SHAP, risk segmentation
-│   ├── save_model.py                  # Persist production model to disk
-│   ├── score_employees.py             # Fast inference-only scoring
-│   ├── attrition_predictions.csv      # Full output (all 10,000 employees + SHAP drivers)
-│   ├── active_employee_risk_list.csv  # Actionable subset (active employees only)
-│   ├── feature_importance.csv
+├── 📁 ml_models/
+│   ├── train_attrition_model.py
+│   ├── score_employees.py
+│   ├── features.py
 │   ├── model_comparison.csv
-│   └── artifacts/                     # Serialized model/preprocessor (joblib)
+│   ├── feature_importance.csv
+│   └── 📁 artifacts/
 │
-├── assets/
-│   └── shap_summary.png               # SHAP global feature importance plot
+├── 📁 powerbi/
+│   └── dax_measures_phase4.dax
 │
-├── deployment/
-│   └── docker/
-│       ├── Dockerfile
-│       └── docker-compose.yml         # App + Postgres + pgAdmin stack
+├── 📁 notebooks/
+│   └── 01_exploratory_analysis.ipynb
 │
-├── scripts/
-│   ├── load_data.py                   # Universal CSV-to-DB loader (Postgres/MySQL/MSSQL)
-│   └── generate_password_hashes.py    # Demo user password hash generator
+├── 📁 streamlit_app/
+│   ├── Home.py
+│   ├── 📁 pages/
+│   ├── 📁 utils/
+│   └── DEPLOYMENT.md
 │
-├── tests/                             # 77 pytest tests, all passing
-│   ├── conftest.py
-│   ├── test_data_quality.py           # 26 tests
-│   ├── test_kpi_validation.py         # 17 tests
-│   ├── test_model_validation.py       # 14 tests
-│   └── test_dashboard_validation.py   # 20 tests
-│
-├── requirements.txt                   # Master dependency list, versioned
-├── .env.example                       # Environment configuration template
-├── .gitignore
-└── README.md                          # This file
+├── 📁 tests/
+├── 📁 deployment/
+│   └── 📁 docker/
+├── 📁 docs/
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-## What's Inside (By Phase)
+## ⚙️ Getting Started
 
-| Phase | Deliverable | Location |
-|---|---|---|
-| 1 | Product Architecture | `docs/01_product_architecture.md` |
-| 2 | Data Model (Star Schema, ERD, RLS) | `docs/02_data_model.md`, `sql/01_ddl_and_rls.sql` |
-| 3 | Synthetic Dataset (causal model) | `data/` |
-| 4 | SQL Engineering (130+ objects) | `sql/03_sql_library.sql` |
-| 5 | KPI Framework (52 KPIs) | `docs/04_kpi_framework.md` |
-| 6 | Power BI Architecture (15 pages) | `docs/05_powerbi_architecture.md` |
-| 7 | Advanced DAX (130+ measures) | `docs/06_advanced_dax.md`, `powerbi/` |
-| 8 | ML Attrition Prediction | `ml_models/` |
-| 9 | Streamlit SaaS App | `streamlit_app/` |
-| 10 | Career/Portfolio Assets | `docs/12_career_assets.md` |
-| Final | This consolidated package | Everything above + `tests/`, `deployment/`, `scripts/` |
+Follow these steps to set up the project locally.
+
+### 1️⃣ Clone the Repository
+
+Replace `YOUR_USERNAME` with your GitHub username.
+
+```bash
+git clone https://github.com/YOUR_USERNAME/peoplepulse-ai.git
+cd peoplepulse-ai
+```
+
+### 2️⃣ Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment.
+
+**🪟 Windows PowerShell**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**🐧 macOS / Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+### 3️⃣ Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4️⃣ Configure Environment Variables
+
+📌 Copy `.env.example` to `.env` if that file is included in your repository, then configure the required environment variables.
+
+```text
+.env.example → .env
+```
+
+🔐 Never commit passwords, API keys, database credentials, or other secrets to GitHub.
+
+### 5️⃣ Launch the Streamlit Application
+
+```bash
+cd streamlit_app
+pip install -r requirements.txt
+streamlit run Home.py
+```
+
+🌐 Open the local URL displayed in your terminal by Streamlit.
+
+📚 For database setup, model training, testing, and deployment, consult the relevant documentation included in the repository.
+
+> 🔐 Before exposing the application to other users, replace default credentials and verify authentication, authorization, and security settings.
 
 ---
 
-## Key Results
+## 🤖 Machine Learning Workflow
 
-- **23.8%** baseline attrition rate, causally modeled (not random noise)
-- **1.62x** precision lift over random selection at the top-risk decile (Logistic Regression, AUC 0.601)
-- **3.4x** spread in actual attrition rate across ML risk tiers (16.1% Low → 54.4% Critical) — validated, not assumed
-- **77/77** automated tests passing across data quality, KPIs, model calibration, and application security
-- **12-page** Streamlit application with 5-role RBAC, tested end-to-end
+The predictive analytics workflow demonstrates how employee data can be used to explore attrition risk.
 
----
+### 🔬 Workflow Steps
 
-## Demo Credentials (Streamlit App)
+1. 🧾 Prepare and inspect the synthetic workforce dataset.
+2. 🛠️ Engineer and validate model features.
+3. 🌳 Train and compare classification models.
+4. 📊 Evaluate classification and risk-ranking performance.
+5. 🔮 Generate employee-level attrition predictions.
+6. 🚦 Assign risk tiers and inspect outcome distributions.
+7. 🧠 Use feature importance and SHAP to interpret model behavior.
+8. 💾 Save model artifacts and use the scoring workflow for inference.
 
-| Role | Email | Password |
-|---|---|---|
-| CEO/CHRO (full access) | `ceo@peoplepulse.ai` | `admin123` |
-| HR Director | `hrdirector@peoplepulse.ai` | `hrdir123` |
-| HRBP (Customer Success) | `hrbp.cs@peoplepulse.ai` | `hrbp123` |
-| HRBP (Engineering) | `hrbp.eng@peoplepulse.ai` | `hrbp123` |
-| Total Rewards | `totalrewards@peoplepulse.ai` | `comp123` |
-| Admin | `admin@peoplepulse.ai` | `super123` |
+### 🎯 Analytical Objective
 
----
+The objective is to explore whether a model can rank employees by their predicted attrition risk and help analysts investigate the factors influencing those predictions.
 
-## Execution Order (Clone to Full Deployment)
-
-See **`docs/07_local_installation_guide.md`** for the detailed step-by-step
-with expected outputs and troubleshooting. Summary sequence:
-
-1. Clone repo → create venv → `pip install -r requirements.txt`
-2. `cp .env.example .env`
-3. *(Optional)* Deploy database — `docs/08_database_deployment_guide.md`
-4. `python ml_models/train_attrition_model.py` — trains models, generates predictions
-5. `python ml_models/save_model.py` — persists model artifacts
-6. `pytest tests/ -v` — confirm 77/77 passing
-7. *(Optional)* Build Power BI report — `docs/10_powerbi_deployment_guide.md`
-8. `cd streamlit_app && streamlit run Home.py` — launch the application
-9. Log in and explore; deploy to production via `docs/11_streamlit_deployment_guide.md`
+⚠️ The resulting scores are experimental decision-support outputs. They should not be interpreted as certain predictions of individual employee behavior.
 
 ---
 
-## License
-MIT. Dataset is fully synthetic — no real employee data.
+## 🧪 Testing
+
+The repository includes automated tests covering areas such as:
+
+- ✅ Data quality validation.
+- 📊 KPI calculation validation.
+- 🤖 Model validation.
+- 🔄 Feature consistency.
+- 📈 Dashboard validation.
+
+### ▶️ Run Tests
+
+From the repository root, execute:
+
+```bash
+pytest tests/ -v
+```
+
+📌 Use the actual output from your environment to report the number of passing tests. The documented test count should not be confused with a currently verified passing-test count.
+
+---
+
+## ⚠️ Limitations & Responsible Use
+
+- 🧾 **Synthetic data:** The employee dataset does not represent actual employees.
+- 📊 **Model validity:** Predictive performance depends on the assumptions and patterns built into the generated data.
+- 🧠 **Explainability:** SHAP explains model behavior but does not establish causation.
+- ⚖️ **Fairness:** Subgroup performance and potential bias require further evaluation.
+- 🔐 **Privacy:** Real-world use would require appropriate privacy protections and access controls.
+- 👥 **Human oversight:** Predictions should not be used as the sole basis for employment decisions.
+- 🎯 **External validity:** Real-world deployment would require independent validation, calibration, and ongoing monitoring.
+
+---
+
+## 🔮 Future Improvements
+
+- 🌐 Evaluate the workflow using appropriately governed real-world or external benchmark data.
+- ⏳ Add temporal validation and probability calibration.
+- ⚖️ Expand fairness and subgroup performance assessments.
+- 📊 Publish a finished Power BI report and dashboard screenshots.
+- 🔄 Introduce continuous integration and reproducible deployment checks.
+- 🔗 Integrate approved HR information systems with privacy and access controls.
+- 📈 Add model monitoring, drift detection, and performance tracking.
+- 🧪 Expand integration and end-to-end application tests.
+
+---
+
+## 📜 License
+
+The project documentation identifies the project as MIT-licensed.
+
+Please verify that the repository contains the appropriate `LICENSE` file and that its terms match the published code before distributing the project.
+
+---
+
+## 👨‍💻 Author
+
+**YOUR NAME**
+
+- 💼 LinkedIn: https://www.linkedin.com/in/chalukya-b-38313b2a1/
+- 🌐 Portfolio: https://chalu-2810.github.io/PORTFOLIO/
+- 🐙 GitHub: https://github.com/Chalu-2810
+
+---
+
+⭐ **If you find this project useful, consider giving the repository a star!**
+
+💬 Feedback, suggestions, and contributions are welcome.
+
+🚀 *Turning workforce data into explainable, actionable insights through analytics and machine learning.*
