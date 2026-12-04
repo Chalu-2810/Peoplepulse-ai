@@ -33,4 +33,4 @@ pytest-cov==5.0.0      # Coverage reporting for CI pipelines
 
 # ── Utilities ─────────────────────────────────────────────────
 python-dotenv==1.0.1   # Loads .env file for local configuration (DB creds, app settings)
-statsmodels>=0.14.0
+
