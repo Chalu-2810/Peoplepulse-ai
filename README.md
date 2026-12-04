@@ -6,7 +6,7 @@ PeoplePulse AI is an end-to-end HR analytics project that combines workforce dat
 
 The project demonstrates how employee data can be transformed into workforce metrics, explainable attrition risk scores, and interactive analytical workflows.
 
-DEMO: https://peoplepulse-byqimhk6pfbh7ymrygd5bh.streamlit.app/
+DEMO: https://peoplepulse-ai-mm5ezapp6azx9vfbpyktrk7.streamlit.app/
 
 ---
 
