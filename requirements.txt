@@ -20,6 +20,7 @@ streamlit==1.35.0      # Multi-page SaaS application framework
 plotly==5.20.0         # Interactive charts across all 11 dashboard pages
 openpyxl==3.1.2        # Excel export (to_excel_bytes) — .xlsx read/write engine for pandas
 reportlab==4.1.0       # PDF export (to_pdf_bytes) — KPI summaries and detail tables
+statsmodels>=0.14.0
 
 # ── Database Connectivity (optional — for production DB-backed deployment) ──
 SQLAlchemy==2.0.29     # ORM / connection abstraction layer for Postgres/MySQL/SQL Server
