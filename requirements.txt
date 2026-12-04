@@ -27,7 +27,7 @@ SQLAlchemy==2.0.29     # ORM / connection abstraction layer for Postgres/MySQL/S
 psycopg2-binary==2.9.9 # PostgreSQL driver
 pymysql==1.1.0         # MySQL driver
 pyodbc==5.1.0          # SQL Server / Azure SQL driver (requires system ODBC driver installed separately)
-
+statsmodels>=0.14.0
 # ── Testing ───────────────────────────────────────────────────
 pytest==8.1.1          # Test runner for tests/ suite
 pytest-cov==5.0.0      # Coverage reporting for CI pipelines
